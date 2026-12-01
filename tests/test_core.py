@@ -2,6 +2,7 @@
 Tests for the parts of eozMP that touch your files (settings, playlists, downloads).
 Run them from the project folder with:   python -m unittest discover tests
 """
+import os
 import shutil
 import sys
 import tempfile
@@ -9,6 +10,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+# Offscreen Qt finds no fonts by itself: every widget then hunts for a stand-in for Times New Roman (eozMP's
+# default, set before the window is made), which made building a big library 300x slower than on Windows.
+os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import musicplayer as mp  # noqa: E402
 

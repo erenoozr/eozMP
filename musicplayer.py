@@ -48,7 +48,7 @@ from mutagen import File as MutagenFile
 from PyQt6.QtCore import (
     QAbstractNativeEventFilter, QBuffer, QByteArray, QEasingCurve, QEvent, QIODevice, QMimeData, QPoint, QPointF, QRect, QRectF,
     QVariantAnimation, QFileSystemWatcher, QItemSelectionModel, QObject, QPropertyAnimation, QSize, Qt, QThread,
-    QTimer, QUrl, pyqtSignal,
+    QTimer, QUrl, QEventLoop, pyqtSignal,
 )
 from PyQt6.QtGui import (
     QAction, QBrush, QColor, QCursor, QGradient, QImage, QImageReader, QKeySequence, QShortcut, QDesktopServices, QFont, QFontDatabase, QFontMetrics, QIcon, QLinearGradient, QPainter,
@@ -305,7 +305,7 @@ AUDIO_EXTS = {
 }
 COVER_NAMES = ("cover", "folder", "front", "album", "albumart")
 COVER_EXTS = (".jpg", ".jpeg", ".png")
-APP_VERSION = "1.7.1"   # raise it with every release; the release tag is "v" + this (see MANUAL)
+APP_VERSION = "1.7.2"   # raise it with every release; the release tag is "v" + this (see MANUAL)
 CONFIG_FILE = Path.home() / ".simple_music_player.json"
 CRASH_FILE = Path.home() / ".simple_music_player_crash.log"
 CACHE_FILE =Path.home() / ".simple_music_player_cache.json"
@@ -2253,6 +2253,18 @@ def style_tokens(cfg, display_family):
               "display_font": display_family}
     tokens.update(DENSITY.get(cfg["density"], DENSITY["Comfortable"]))
     return tokens
+
+
+def ui_font_for(cfg):
+    """The app font the settings ask for (Times New Roman by default)."""
+    if cfg["ui_font"] == SYSTEM_FONT_TAG:
+        ui = QFont(SYSTEM_FONT_FAMILY)
+    elif cfg["ui_font"]:
+        ui = QFont(cfg["ui_font"])
+    else:
+        ui = pick_ui_font() or QFont(QApplication.font())
+    ui.setPointSize(int(cfg["ui_font_size"]))
+    return ui
 
 
 def pick_display_family():
@@ -7366,6 +7378,7 @@ class ExtrasMixin:
     def restart_app(self):
         """Start a fresh eozMP, then quit this one (used after changing the language)."""
         args = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, os.path.abspath(sys.argv[0])]
+        args.append("--restart")      # it waits until this copy has let go of the one-copy lock
         subprocess.Popen(args, cwd=str(APP_DIR), creationflags=getattr(subprocess, "DETACHED_PROCESS", 0))
         self.quit_app()
 
@@ -10734,7 +10747,7 @@ class DesktopLyrics(QWidget):
         return int(min(72, max(16, int(self.cfg.get("desktop_lyrics_size") or 30))))
 
     def fonts(self):
-        big = QFont(pick_display_family() or self.font().family())
+        big = QFont(QApplication.font().family())      # the app font, like the rest of eozMP
         big.setPixelSize(self.size_px())
         big.setWeight(QFont.Weight.Bold)
         small = QFont(big)
@@ -11117,6 +11130,9 @@ class Extras3Mixin:
 # ---------------------------------------------------------------- main window
 class Player(ExtrasMixin, Extras2Mixin, Extras3Mixin, QMainWindow):
     def __init__(self):
+        # The chosen font before any widget is made, the window too: widgets keep the font they were made with
+        # once the app stylesheet styles them, so setting it only in apply_settings left many in Times New Roman.
+        QApplication.instance().setFont(ui_font_for(load_config()))
         super().__init__()
         make_labels_plain()
         app = QApplication.instance()
@@ -13212,13 +13228,7 @@ class Player(ExtrasMixin, Extras2Mixin, Extras3Mixin, QMainWindow):
 
     def apply_settings(self):
         app = QApplication.instance()
-        if self.cfg["ui_font"] == SYSTEM_FONT_TAG:
-            ui = QFont(SYSTEM_FONT_FAMILY)
-        elif self.cfg["ui_font"]:
-            ui = QFont(self.cfg["ui_font"])
-        else:
-            ui = pick_ui_font() or QFont(app.font())
-        ui.setPointSize(int(self.cfg["ui_font_size"]))
+        ui = ui_font_for(self.cfg)
         app.setFont(ui)
         self.display_family = ui.family()     # headings follow the app font
         self.corner = CORNER_FACTORS.get(self.cfg["corner_style"], 1.0)
@@ -13509,7 +13519,11 @@ class Player(ExtrasMixin, Extras2Mixin, Extras3Mixin, QMainWindow):
             if hasattr(self.player, "shutdown"):
                 self.player.shutdown()   # mpv: end its event thread before the window goes away
             else:
-                self.player.stop()
+                # The built-in engine: QMediaPlayer.stop() now and then never returns here (a deadlock inside
+                # Qt's FFmpeg backend while it takes the stream down), which froze the closing window. Silence
+                # is all quitting needs; the process ends with os._exit, so nothing takes the stream down.
+                self.audio.setMuted(True)
+                self.player.pause()
         except Exception:
             pass
         try:
@@ -14125,7 +14139,7 @@ class Player(ExtrasMixin, Extras2Mixin, Extras3Mixin, QMainWindow):
                 rows.append((act.text().replace("&", ""), key))
         rows += [("Play/pause, next, previous (anywhere)", "Keyboard media keys"),
                  ("Go back / forward", "Mouse side buttons"),
-                 ("Close the queue panel or fullscreen", "Esc"),
+                 ("Close the queue panel, the lyrics or fullscreen", "Esc"),
                  ("Mini player: volume", "Mouse wheel"),
                  ("Mini player: jump in the song", "Click the bottom bar"),
                  ("Mini player: back to the full player", "Double-click"),
@@ -14369,6 +14383,8 @@ class Player(ExtrasMixin, Extras2Mixin, Extras3Mixin, QMainWindow):
     def on_escape(self):
         if self.drawer.isVisible():
             self.close_drawer()
+        elif self.stack.currentIndex() == 3:     # the lyrics page: back where you were, like its ‹ button
+            self.toggle_lyrics()
 
     # ----- queue side panel
     def drawer_geometry(self):
@@ -16184,6 +16200,77 @@ def install_error_log(window_getter=lambda: None):
     threading.excepthook = lambda a: log_uncaught(a.exc_type, a.exc_value, a.exc_traceback, window_getter())
 
 
+INSTANCE_LOCK = Path.home() / ".simple_music_player.lock"
+
+
+class InstanceGuard(QObject):
+    """Only one eozMP runs: two copies would save over each other's settings, playlists and stats.
+    The first start holds a lock file and a local server; a later start asks it to come forward and exits."""
+    show_me = pyqtSignal()
+
+    def __init__(self, name=None, lock_path=None, parent=None):
+        super().__init__(parent)
+        self.lock_path = lock_path or INSTANCE_LOCK
+        # one name per Windows user: pipe names are shared by everyone logged in on this PC
+        self.name = name or "eozMP-" + hashlib.sha1(str(self.lock_path).lower().encode("utf-8")).hexdigest()[:12]
+        self.lock = self.server = None
+
+    def claim(self, wait_ms=0):
+        """True when this process is now the one running copy. wait_ms: how long to wait for the lock
+        (a restart, while the old copy is still closing)."""
+        from PyQt6.QtCore import QLockFile
+        from PyQt6.QtNetwork import QLocalServer
+        lock = QLockFile(str(self.lock_path))
+        lock.setStaleLockTime(0)     # stale only when the process holding it is gone, never by age
+        if not lock.tryLock(wait_ms):
+            return False
+        self.lock = lock
+        server = QLocalServer(self)
+        server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)     # only this Windows user
+        if not server.listen(self.name):
+            QLocalServer.removeServer(self.name)     # left over from a copy that crashed
+            if not server.listen(self.name):
+                server.deleteLater()     # still the one copy, it just can't be called forward
+                return True
+        server.newConnection.connect(self._accept)
+        self.server = server
+        return True
+
+    def ask_to_show(self, timeout_ms=3000):
+        """Bring the running copy forward. False when it doesn't answer (it is closing)."""
+        from PyQt6.QtNetwork import QLocalSocket
+        sock = QLocalSocket()
+        deadline = time.monotonic() + timeout_ms / 1000
+        while True:     # the copy holding the lock may not be listening yet
+            sock.connectToServer(self.name)
+            if sock.waitForConnected(max(1, int((deadline - time.monotonic()) * 1000))):
+                break
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.05)
+        sock.write(b"show\n")
+        # Events are pumped instead of one blocking waitForBytesWritten: a Windows pipe write finishes only once
+        # the other side reads it, and a closing copy never reads (its event loop has ended).
+        deadline = time.monotonic() + timeout_ms / 1000
+        while sock.bytesToWrite() and time.monotonic() < deadline:
+            QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+            sock.waitForBytesWritten(10)
+        ok = not sock.bytesToWrite()
+        sock.disconnectFromServer()
+        return ok
+
+    def _accept(self):
+        while self.server.hasPendingConnections():
+            sock = self.server.nextPendingConnection()
+            sock.readyRead.connect(lambda s=sock: self._read(s))
+            sock.disconnected.connect(sock.deleteLater)
+            self._read(sock)
+
+    def _read(self, sock):
+        if b"show" in bytes(sock.readAll()):
+            self.show_me.emit()
+
+
 if __name__ == "__main__":
     if sys.platform == "win32":
         try:  # so the taskbar shows the eozMP icon instead of Python's
@@ -16205,6 +16292,11 @@ if __name__ == "__main__":
         if lang == "ar":
             app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
     app.setWindowIcon(app_icon())
+    guard = InstanceGuard()
+    if not guard.claim(30_000 if "--restart" in sys.argv else 0):    # a restart waits for the old copy to go
+        if not guard.ask_to_show():
+            QMessageBox.information(None, "eozMP", "eozMP is still closing. Try again in a moment.")
+        sys.exit(0)
     SYSTEM_FONT_FAMILY = app.font().family()
     app.setStyle("Fusion")
     app.setQuitOnLastWindowClosed(False)
@@ -16212,6 +16304,7 @@ if __name__ == "__main__":
     if ui_font is not None:
         app.setFont(ui_font)
     win = Player()
+    guard.show_me.connect(win.show_main)
     install_error_log(lambda: win)
     win.show()
     code = app.exec()
@@ -16221,4 +16314,9 @@ if __name__ == "__main__":
     for w in [*win.workers, win.thumbs, win.cover_batch]:   # a QThread still running at exit aborts the process
         if w is not None:
             w.wait(max(0, int((deadline - time.time()) * 1000)))
-    sys.exit(code)
+    # Everything is saved (closeEvent) and the jobs are done: end here, without Python and Qt taking every object
+    # down one by one. That teardown is where the built-in engine could hang (see closeEvent) and where the
+    # exit crashes of 1.5 came from.
+    sys.stdout and sys.stdout.flush()
+    sys.stderr and sys.stderr.flush()
+    os._exit(code)

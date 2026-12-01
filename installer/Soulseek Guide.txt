@@ -50,8 +50,8 @@ You can also look at slskd's own web page:
 1. Open your browser and go to:  http://localhost:5030
 2. Log in with user name  slskd  and the password written in slskd.yml under
    web: > authentication: > password  (open the file as in section 8).
-   The installer picks a random password, because this page can be reached
-   from other devices on your network.
+   The installer picks a random password, and the page only opens on this
+   PC (ip_address: 127.0.0.1 under web:).
 3. At the top it should say you're connected to the Soulseek server.
 
 
@@ -124,6 +124,7 @@ Only needed if you set up slskd yourself, or skipped the account step.
       downloads: C:\Users\YOURNAME\Music\Soulseek
 
     web:
+      ip_address: 127.0.0.1
       authentication:
         username: slskd
         password: PICK-A-PASSWORD-FOR-THE-WEB-PAGE

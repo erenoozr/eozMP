@@ -18,6 +18,15 @@ languages, runs fully on your own PC and never deletes your music.
 
 <img width="1075" height="889" alt="Home page" src="https://github.com/user-attachments/assets/0d0d5050-0438-4dd2-9207-d529d66931b9" />
 
+## New in 1.7.2
+
+- **Your font everywhere:** the font you pick in Preferences now reaches every part of eozMP (some buttons, the
+  play bar, the queue panel and desktop lyrics stayed in Times New Roman)
+- **One eozMP at a time:** starting it again brings the open window forward instead of opening a second copy that
+  could save over your settings, playlists and stats
+- **Esc** leaves the lyrics page; **closing** eozMP can no longer freeze with the built-in audio engine
+- slskd's web page set up by Setup only opens on this PC
+
 ## New in 1.7.1
 
 - **Sharing asks first:** eozMP asks whether to share your songs on Soulseek (*Share my music* / *Don't share*),
@@ -188,7 +197,7 @@ A release of fixes; nothing new to learn.
 
 ## Download
 
-Get **`eozMP-Setup-1.7.1.exe`** from the [latest release](../../releases/latest) and double-click it. Setup asks
+Get **`eozMP-Setup-1.7.2.exe`** from the [latest release](../../releases/latest) and double-click it. Setup asks
 step by step what to install (eozMP, Soulseek support, VLC for the equalizer, a desktop shortcut) and, if you want
 Soulseek, your Soulseek name and password, then sets everything up. No Python needed.
 Windows may show a blue *"Windows protected your PC"* box because the app is new and unsigned:

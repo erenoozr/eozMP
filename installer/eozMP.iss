@@ -3,7 +3,7 @@
 
 ; CI passes the version from musicplayer.py: ISCC /DAppVersion=x.y
 #ifndef AppVersion
-  #define AppVersion "1.7.1"
+  #define AppVersion "1.7.2"
 #endif
 #define VlcUrl "https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe"
 #define VlcSha256 "d711e1e1fe52052748c39080c7dce63f6b7e4c315efedf1774a3f1957b782ff3"
@@ -265,14 +265,14 @@ begin
   end;
   { a fresh random key that only eozMP and slskd know }
   Key := RandomHex + RandomHex;
-  { slskd's web page listens on the whole network, so it gets its own random password too }
+  { slskd's web page only answers on this PC (ip_address), and it still gets its own random password }
   WebPass := Copy(RandomHex, 1, 24);
   if not ForceDirectories(Dir) then
     SuppressibleMsgBox(FmtMessage(CustomMessage('SaveFail'), [Dir]), mbError, MB_OK, IDOK);
   ForceDirectories(ExtractFileDir(YmlPath));
   YDir := Dir;
   StringChangeEx(YDir, '''', '''''', True);   { YAML single-quoted string }
-  SetArrayLength(Lines, 19);
+  SetArrayLength(Lines, 20);
   Lines[0] := '# Written by the eozMP installer. See "Soulseek Guide.txt" in the eozMP folder.';
   Lines[1] := 'soulseek:';
   Lines[2] := '  username: "' + User + '"';
@@ -282,16 +282,17 @@ begin
   Lines[6] := '  downloads: ''' + YDir + '''';
   Lines[7] := '';
   Lines[8] := 'web:';
-  Lines[9] := '  authentication:';
-  Lines[10] := '    username: slskd';
-  Lines[11] := '    password: ' + WebPass;
-  Lines[12] := '    api_keys:';
-  Lines[13] := '      eozmp:';
-  Lines[14] := '        key: ' + Key;
-  Lines[15] := '        role: readwrite';
-  Lines[16] := '        cidr: 127.0.0.1/32,::1/128';
-  Lines[17] := '';
-  Lines[18] := '# eozMP asks before it shares your music files: change it in eozMP > Preferences > Sharing.';
+  Lines[9] := '  ip_address: 127.0.0.1';
+  Lines[10] := '  authentication:';
+  Lines[11] := '    username: slskd';
+  Lines[12] := '    password: ' + WebPass;
+  Lines[13] := '    api_keys:';
+  Lines[14] := '      eozmp:';
+  Lines[15] := '        key: ' + Key;
+  Lines[16] := '        role: readwrite';
+  Lines[17] := '        cidr: 127.0.0.1/32,::1/128';
+  Lines[18] := '';
+  Lines[19] := '# eozMP asks before it shares your music files: change it in eozMP > Preferences > Sharing.';
   SaveOrSay(YmlPath, Lines);
 
   JDir := Dir;

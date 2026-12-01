@@ -322,6 +322,20 @@ class QuitWithJobRunningTest(TempDirTest):
         self.assertTrue((self.tmp / "job-finished").exists(), "the job was cut off when the app ended\n" + why)
 
 
+class QuitSilencesWithoutStopTest(PlayerHarness):
+    def test_closing_with_the_built_in_engine_mutes_instead_of_stopping(self):
+        self.make_player(["One"], seconds=5.0)
+        p = self.player
+        if p.engine_name != "Qt":
+            self.skipTest("the built-in engine is not in use")
+        p.play_from_library(0)
+        with mock.patch.object(p.player, "stop", side_effect=AssertionError("stop() can hang at quit")) as stop:
+            p.quitting = True
+            p.close()
+        stop.assert_not_called()
+        self.assertTrue(p.audio.isMuted())
+
+
 class MemoryAndSpeedTest(unittest.TestCase):
     def test_the_cover_cache_keeps_only_the_latest_covers(self):                 # P1
         cache = mp.CoverCache()

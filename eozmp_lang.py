@@ -889,7 +889,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL anahtarı kabul etmedi: {0}",
 "DeepL key (for lyric translation)...": "DeepL anahtarı (söz çevirisi için)...",
 "DeepL works.": "DeepL çalışıyor.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "DeepL API anahtarını yapıştır (deepl.com/pro-api adresinde ücretsiz, ayda 500.000 karakter).\nAnahtarla sözleri DeepL çevirir. Anahtar yoksa eozMP MyMemory ve Google'ı kullanır."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "DeepL API anahtarını yapıştır (deepl.com/pro-api adresinde ücretsiz, ayda 500.000 karakter).\nAnahtarla sözleri DeepL çevirir. Anahtar yoksa eozMP MyMemory ve Google'ı kullanır.",
+"Close the queue panel, the lyrics or fullscreen": "Sıra panelini, sözleri veya tam ekranı kapat",
+"eozMP is still closing. Try again in a moment.": "eozMP hâlâ kapanıyor. Birazdan yeniden dene."
 },
 "es": {
 ", {0} without the cover": ", {0} sin la portada",
@@ -1768,7 +1770,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL no aceptó la clave: {0}",
 "DeepL key (for lyric translation)...": "Clave de DeepL (para traducir letras)...",
 "DeepL works.": "DeepL funciona.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Pega tu clave de la API de DeepL (gratis en deepl.com/pro-api, 500.000 caracteres al mes).\nCon ella, DeepL traduce las letras. Sin ella, eozMP usa MyMemory y Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Pega tu clave de la API de DeepL (gratis en deepl.com/pro-api, 500.000 caracteres al mes).\nCon ella, DeepL traduce las letras. Sin ella, eozMP usa MyMemory y Google.",
+"Close the queue panel, the lyrics or fullscreen": "Cerrar el panel de cola, la letra o la pantalla completa",
+"eozMP is still closing. Try again in a moment.": "eozMP todavía se está cerrando. Vuelve a intentarlo en un momento."
 },
 "de": {
 ", {0} without the cover": ", {0} ohne Cover",
@@ -2647,7 +2651,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL hat den Schlüssel nicht akzeptiert: {0}",
 "DeepL key (for lyric translation)...": "DeepL-Schlüssel (für Songtext-Übersetzungen)...",
 "DeepL works.": "DeepL funktioniert.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Füge deinen DeepL-API-Schlüssel ein (kostenlos auf deepl.com/pro-api, 500.000 Zeichen im Monat).\nDamit übersetzt DeepL die Songtexte. Ohne ihn nutzt eozMP MyMemory und Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Füge deinen DeepL-API-Schlüssel ein (kostenlos auf deepl.com/pro-api, 500.000 Zeichen im Monat).\nDamit übersetzt DeepL die Songtexte. Ohne ihn nutzt eozMP MyMemory und Google.",
+"Close the queue panel, the lyrics or fullscreen": "Warteschlange, Songtext oder Vollbild schließen",
+"eozMP is still closing. Try again in a moment.": "eozMP wird noch beendet. Versuche es gleich noch einmal."
 },
 "fr": {
 ", {0} without the cover": ", {0} sans la pochette",
@@ -3526,7 +3532,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL n'a pas accepté la clé : {0}",
 "DeepL key (for lyric translation)...": "Clé DeepL (pour traduire les paroles)...",
 "DeepL works.": "DeepL fonctionne.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Colle ta clé d'API DeepL (gratuite sur deepl.com/pro-api, 500 000 caractères par mois).\nAvec elle, DeepL traduit les paroles. Sans elle, eozMP utilise MyMemory et Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Colle ta clé d'API DeepL (gratuite sur deepl.com/pro-api, 500 000 caractères par mois).\nAvec elle, DeepL traduit les paroles. Sans elle, eozMP utilise MyMemory et Google.",
+"Close the queue panel, the lyrics or fullscreen": "Fermer le panneau de file d'attente, les paroles ou le plein écran",
+"eozMP is still closing. Try again in a moment.": "eozMP est encore en train de se fermer. Réessaie dans un instant."
 },
 "pt": {
 ", {0} without the cover": ", {0} sem a capa",
@@ -4405,7 +4413,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "O DeepL não aceitou a chave: {0}",
 "DeepL key (for lyric translation)...": "Chave do DeepL (para traduzir letras)...",
 "DeepL works.": "O DeepL funciona.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Cole sua chave da API do DeepL (grátis em deepl.com/pro-api, 500.000 caracteres por mês).\nCom ela, o DeepL traduz as letras. Sem ela, o eozMP usa o MyMemory e o Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Cole sua chave da API do DeepL (grátis em deepl.com/pro-api, 500.000 caracteres por mês).\nCom ela, o DeepL traduz as letras. Sem ela, o eozMP usa o MyMemory e o Google.",
+"Close the queue panel, the lyrics or fullscreen": "Fechar o painel da fila, a letra ou a tela cheia",
+"eozMP is still closing. Try again in a moment.": "O eozMP ainda está fechando. Tente de novo em um instante."
 },
 "ru": {
 ", {0} without the cover": ", без обложки: {0}",
@@ -5284,7 +5294,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL не принял ключ: {0}",
 "DeepL key (for lyric translation)...": "Ключ DeepL (для перевода текстов песен)...",
 "DeepL works.": "DeepL работает.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Вставьте ваш ключ API DeepL (бесплатно на deepl.com/pro-api, 500 000 символов в месяц).\nС ним тексты песен переводит DeepL. Без него eozMP использует MyMemory и Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Вставьте ваш ключ API DeepL (бесплатно на deepl.com/pro-api, 500 000 символов в месяц).\nС ним тексты песен переводит DeepL. Без него eozMP использует MyMemory и Google.",
+"Close the queue panel, the lyrics or fullscreen": "Закрыть панель очереди, текст песни или полноэкранный режим",
+"eozMP is still closing. Try again in a moment.": "eozMP ещё закрывается. Попробуйте снова через минуту."
 },
 "ar": {
 ", {0} without the cover": "، {0} بدون صورة الغلاف",
@@ -6163,7 +6175,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "لم يقبل DeepL المفتاح: {0}",
 "DeepL key (for lyric translation)...": "مفتاح DeepL (لترجمة كلمات الأغاني)...",
 "DeepL works.": "DeepL يعمل.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "الصق مفتاح واجهة DeepL البرمجية (مجاني على deepl.com/pro-api، ‏500,000 حرف شهريًا).\nبه يترجم DeepL كلمات الأغاني. بدونه يستخدم eozMP خدمتي MyMemory وGoogle."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "الصق مفتاح واجهة DeepL البرمجية (مجاني على deepl.com/pro-api، ‏500,000 حرف شهريًا).\nبه يترجم DeepL كلمات الأغاني. بدونه يستخدم eozMP خدمتي MyMemory وGoogle.",
+"Close the queue panel, the lyrics or fullscreen": "إغلاق لوحة قائمة الانتظار أو الكلمات أو ملء الشاشة",
+"eozMP is still closing. Try again in a moment.": "لا يزال eozMP يُغلَق. حاول مرة أخرى بعد لحظة."
 },
 "zh-CN": {
 ", {0} without the cover": "，{0} 首没有封面",
@@ -7042,7 +7056,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL 未接受此密钥：{0}",
 "DeepL key (for lyric translation)...": "DeepL 密钥（用于翻译歌词）...",
 "DeepL works.": "DeepL 可以使用。",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "粘贴你的 DeepL API 密钥（在 deepl.com/pro-api 免费获取，每月 500,000 个字符）。\n有了它，歌词由 DeepL 翻译。没有它，eozMP 会使用 MyMemory 和 Google。"
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "粘贴你的 DeepL API 密钥（在 deepl.com/pro-api 免费获取，每月 500,000 个字符）。\n有了它，歌词由 DeepL 翻译。没有它，eozMP 会使用 MyMemory 和 Google。",
+"Close the queue panel, the lyrics or fullscreen": "关闭播放队列面板、歌词或全屏",
+"eozMP is still closing. Try again in a moment.": "eozMP 仍在关闭。请稍后再试。"
 },
 "hi": {
 ", {0} without the cover": ", {0} बिना कवर के",
@@ -7921,7 +7937,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL ने कुंजी स्वीकार नहीं की: {0}",
 "DeepL key (for lyric translation)...": "DeepL कुंजी (गीत अनुवाद के लिए)...",
 "DeepL works.": "DeepL काम कर रहा है।",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "अपनी DeepL API कुंजी चिपकाएँ (deepl.com/pro-api पर मुफ़्त, हर महीने 500,000 अक्षर)।\nइसके साथ गीतों का अनुवाद DeepL करता है। इसके बिना eozMP, MyMemory और Google का उपयोग करता है।"
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "अपनी DeepL API कुंजी चिपकाएँ (deepl.com/pro-api पर मुफ़्त, हर महीने 500,000 अक्षर)।\nइसके साथ गीतों का अनुवाद DeepL करता है। इसके बिना eozMP, MyMemory और Google का उपयोग करता है।",
+"Close the queue panel, the lyrics or fullscreen": "कतार पैनल, गीत या फ़ुलस्क्रीन बंद करें",
+"eozMP is still closing. Try again in a moment.": "eozMP अभी बंद हो रहा है। थोड़ी देर में फिर से कोशिश करें।"
 },
 "ja": {
 ", {0} without the cover": "、{0} 曲はカバーなし",
@@ -8800,7 +8818,9 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL がキーを受け付けませんでした: {0}",
 "DeepL key (for lyric translation)...": "DeepL キー（歌詞の翻訳用）...",
 "DeepL works.": "DeepL は使えます。",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "DeepL API キーを貼り付けてください（deepl.com/pro-api で無料、毎月 500,000 文字まで）。\nキーがあれば歌詞は DeepL で翻訳されます。ない場合、eozMP は MyMemory と Google を使います。"
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "DeepL API キーを貼り付けてください（deepl.com/pro-api で無料、毎月 500,000 文字まで）。\nキーがあれば歌詞は DeepL で翻訳されます。ない場合、eozMP は MyMemory と Google を使います。",
+"Close the queue panel, the lyrics or fullscreen": "再生キューのパネル、歌詞、全画面表示を閉じる",
+"eozMP is still closing. Try again in a moment.": "eozMP はまだ終了中です。少し待ってからもう一度お試しください。"
 },
 "id": {
 ", {0} without the cover": ", {0} tanpa sampul",
@@ -9679,6 +9699,8 @@ LANG = {
 "DeepL didn't accept the key: {0}": "DeepL tidak menerima kuncinya: {0}",
 "DeepL key (for lyric translation)...": "Kunci DeepL (untuk menerjemahkan lirik)...",
 "DeepL works.": "DeepL berfungsi.",
-"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Tempel kunci API DeepL-mu (gratis di deepl.com/pro-api, 500.000 karakter per bulan).\nDengan kunci ini, lirik diterjemahkan oleh DeepL. Tanpanya, eozMP memakai MyMemory dan Google."
+"Paste your DeepL API key (free at deepl.com/pro-api, 500,000 characters a month).\nWith it, lyrics are translated by DeepL. Without it, eozMP uses MyMemory and Google.": "Tempel kunci API DeepL-mu (gratis di deepl.com/pro-api, 500.000 karakter per bulan).\nDengan kunci ini, lirik diterjemahkan oleh DeepL. Tanpanya, eozMP memakai MyMemory dan Google.",
+"Close the queue panel, the lyrics or fullscreen": "Tutup panel antrean, lirik, atau layar penuh",
+"eozMP is still closing. Try again in a moment.": "eozMP masih ditutup. Coba lagi sebentar lagi."
 }
 }

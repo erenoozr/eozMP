@@ -12,7 +12,7 @@ from unittest import mock
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PyQt6 import sip  # noqa: E402
-from PyQt6.QtCore import QCoreApplication  # noqa: E402
+from PyQt6.QtCore import QAbstractAnimation, QCoreApplication, QTimer  # noqa: E402
 from PyQt6.QtMultimedia import QMediaPlayer  # noqa: E402
 
 from test_core import TempDirTest, mp  # noqa: E402
@@ -24,6 +24,12 @@ HOME_PATHS = ("CONFIG_FILE", "CRASH_FILE", "CACHE_FILE", "PLAYLIST_FILE", "LYRIC
               "LYRICS_INDEX_FILE", "TRANSLATE_DIR", "SLSKD_YML")
 
 
+# Closed Players stay referenced here: if Python collected one while its C++ side (never deleted, see
+# below) still runs animations, their lambda slots would be cleared and the next signal crashes the process.
+# (Found and fixed in the eozMP 2 work; it was the suite's occasional segfault, exit 139.)
+_DISPOSED = []
+
+
 def dispose_player(player):
     """Close a Player. processEvents() never runs deleteLater(), so a closed Player stays alive; its
     app-wide event filter is taken off here, or every later test gets slower until the suite seems to hang."""
@@ -31,8 +37,18 @@ def dispose_player(player):
         return
     player.quitting = True
     player.close()
+    # closeEvent only pauses the built-in engine (the app then ends with os._exit), but a closed Player lives on
+    # here: stop it as before, or its paused stream keeps running beside the tests that follow
+    if not hasattr(player.player, "shutdown"):
+        player.player.stop()
     QCoreApplication.instance().removeEventFilter(player)
+    # it is never deleted, so nothing on it may keep running Python code during later tests
+    for t in player.findChildren(QTimer):
+        t.stop()
+    for a in player.findChildren(QAbstractAnimation):
+        a.stop()
     player.deleteLater()
+    _DISPOSED.append(player)
 
 
 class PlayerHarness(TempDirTest):

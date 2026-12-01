@@ -8,7 +8,7 @@ step by step.
 [Finding your way around](#finding-your-way-around) · [Playing music](#playing-music) ·
 [Lyrics, mini player and fullscreen](#lyrics-mini-player-and-fullscreen) ·
 [Playlists, Browse, Search, Home and Stats](#playlists-browse-search-home-and-stats) ·
-[New in 1.7.1](#new-in-171) · [New in 1.7](#new-in-17) · [New in 1.6.2](#new-in-162) · [New in 1.6.1](#new-in-161) · [New in 1.6](#new-in-16) · [New in 1.5.1](#new-in-151) · [New in 1.5](#new-in-15) · [New in 1.4](#new-in-14) · [New in 1.3](#new-in-13) ·
+[New in 1.7.2](#new-in-172) · [New in 1.7.1](#new-in-171) · [New in 1.7](#new-in-17) · [New in 1.6.2](#new-in-162) · [New in 1.6.1](#new-in-161) · [New in 1.6](#new-in-16) · [New in 1.5.1](#new-in-151) · [New in 1.5](#new-in-15) · [New in 1.4](#new-in-14) · [New in 1.3](#new-in-13) ·
 [Soulseek](#soulseek-logging-in-and-downloading) · [Preferences](#making-it-yours-preferences) ·
 [Optional extras](#optional-extras-mpv-vlc-equalizer-and-visualizer) · [Backups and updates](#backups-updates-and-your-data) ·
 [Troubleshooting](#troubleshooting) · [Shortcuts](#keyboard-and-mouse-shortcuts)
@@ -18,7 +18,7 @@ step by step.
 | Item | Needed? | Where it comes from |
 | --- | --- | --- |
 | A Windows 10 or 11 PC | Yes | |
-| `eozMP-Setup-1.7.1.exe` | Yes | The [latest release](../../releases/latest) of this repository |
+| `eozMP-Setup-1.7.2.exe` | Yes | The [latest release](../../releases/latest) of this repository |
 | Your music files (mp3, flac, m4a, wav, ogg and more) | Yes | Your own folders |
 | An internet connection | For lyrics and covers | |
 | Python 3 | Only to build eozMP yourself | [python.org/downloads](https://www.python.org/downloads/) |
@@ -32,7 +32,7 @@ A Soulseek account is free. slskd creates it for you the first time it connects 
 
 ### The easy way: the installer
 
-1. Open the [latest release](../../releases/latest) and download **eozMP-Setup-1.7.1.exe** under *Assets*.
+1. Open the [latest release](../../releases/latest) and download **eozMP-Setup-1.7.2.exe** under *Assets*.
 2. Double-click it. If Windows shows a blue **Windows protected your PC** box, click **More info**, then
    **Run anyway**. This happens because the app is new and unsigned.
 3. Pick a language (English or Türkçe). Setup then asks, step by step, what to install:
@@ -275,6 +275,21 @@ web:
   sharing to you.
 
 Soulseek is a file-sharing network. Only download music you're allowed to have.
+
+## New in 1.7.2
+
+Fixes; nothing new to learn.
+
+- **The app font reaches everything:** the font you pick under Preferences → Appearance is now used by every part
+  of eozMP. Some buttons, the song title in the play bar, the queue panel, the listening heatmap and desktop lyrics
+  stayed in Times New Roman before.
+- **Only one eozMP runs:** starting eozMP while it is already open (even hidden in the tray) brings that window
+  forward. Two copies at once could save over each other's settings, playlists and stats. If the old one is still
+  closing, eozMP says so; try again a moment later.
+- **Esc on the Lyrics page** takes you back where you were (the queue panel, when open, closes first).
+- **Closing eozMP** with the built-in audio engine can no longer freeze the window.
+- **Setup** now keeps slskd's web page to this PC (`ip_address: 127.0.0.1` under `web:`), like section 7 of the
+  Soulseek Guide.
 
 ## New in 1.7.1
 
@@ -602,7 +617,7 @@ The same list is inside the app under **Help → Keyboard shortcuts** (F1).
 | Back / forward | Alt+Left / Alt+Right, or the mouse side buttons |
 | New playlist | Ctrl+N |
 | Preferences | Ctrl+, |
-| Close the queue panel or fullscreen | Esc |
+| Close the queue panel, the lyrics or fullscreen | Esc |
 | Play / pause, next, previous from anywhere | Your keyboard's media keys |
 | Mini player: volume / jump in song / back to full player | Mouse wheel / click the bottom bar / double-click |
 | Find anything (songs, albums, artists, commands) | Ctrl+K |

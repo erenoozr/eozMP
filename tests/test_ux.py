@@ -20,6 +20,41 @@ def far_from(c, ref, limit=90):
     return abs(c.red() - ref.red()) + abs(c.green() - ref.green()) + abs(c.blue() - ref.blue()) > limit
 
 
+class AppFontTest(PlayerHarness):
+    def test_the_chosen_font_reaches_every_widget(self):
+        app = mp.QApplication.instance()
+        before = app.font()
+        self.addCleanup(lambda: app.setFont(before))
+        app.setFont(mp.QFont("Times New Roman"))      # what eozMP starts with, before the settings are read
+        self.make_player(["One"], ui_font="Arial")
+        self.player.show()
+        app.processEvents()
+        serif = {type(w).__name__ for w in app.allWidgets() if w.font().family() == "Times New Roman"}
+        self.assertEqual(serif, set())
+        self.player.cfg["ui_font"] = "Verdana"            # changed in Preferences while running
+        self.player.apply_settings()
+        app.processEvents()
+        self.assertEqual({type(w).__name__ for w in app.allWidgets() if w.font().family() == "Arial"}, set())
+
+
+class EscapeTest(PlayerHarness):
+    def test_esc_leaves_the_lyrics_but_closes_the_queue_panel_first(self):
+        self.make_player(["One"])
+        p = self.player
+        p.show()
+        start = p.stack.currentIndex()
+        p.toggle_lyrics()
+        self.assertEqual(p.stack.currentIndex(), 3)
+        p.open_drawer()
+        p.on_escape()
+        self.assertEqual(p.stack.currentIndex(), 3)      # the panel goes first
+        self.assertTrue(wait_for(lambda: not p.drawer.isVisible(), 3))
+        p.on_escape()
+        self.assertEqual(p.stack.currentIndex(), start)
+        p.on_escape()                                      # nothing open: nothing changes
+        self.assertEqual(p.stack.currentIndex(), start)
+
+
 class SelectedRowTest(PlayerHarness):
     def test_the_playing_song_stays_readable_when_selected(self):
         self.make_player(["One", "Two"], seconds=4)

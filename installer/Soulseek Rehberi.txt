@@ -52,8 +52,8 @@ slskd'nin kendi web sayfasına da bakabilirsin:
 1. Tarayıcıda şu adrese git:  http://localhost:5030
 2. Kullanıcı adı  slskd , şifre olarak da slskd.yml dosyasında
    web: > authentication: > password  altında yazanı gir (dosyayı 8. bölümdeki
-   gibi aç). Bu sayfaya ağdaki başka cihazlardan da ulaşılabildiği için kurulum
-   rastgele bir şifre seçer.
+   gibi aç). Kurulum rastgele bir şifre seçer; sayfa da yalnızca bu bilgisayarda
+   açılır (web: altındaki ip_address: 127.0.0.1).
 3. En üstte Soulseek sunucusuna bağlı olduğun yazmalı.
 
 
@@ -131,6 +131,7 @@ gerekir.
       downloads: C:\Users\KULLANICIADIN\Music\Soulseek
 
     web:
+      ip_address: 127.0.0.1
       authentication:
         username: slskd
         password: WEB-SAYFASI-ICIN-BIR-SIFRE-SEC
